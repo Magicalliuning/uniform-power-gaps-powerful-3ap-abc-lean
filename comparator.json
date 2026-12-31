@@ -1,0 +1,27 @@
+{
+  "challenge_module": "M08.Statement",
+  "solution_module": "M08.PowerGapsAndAPs",
+  "audit_module": "M08.Audit",
+  "theorem_names": [
+    "M08.unconditional_uniform_power_gap",
+    "M08.unconditional_uniform_pillai_gap",
+    "M08.unconditional_uniform_kFull_gap",
+    "M08.unconditional_primitive_powerful_3ap_step",
+    "M08.unconditional_fixed_step_powerful_3ap_finite"
+  ],
+  "definition_names": [
+    "M08.IsKFull",
+    "M08.IsPowerful",
+    "M08.UniformPowerGapStatement",
+    "M08.UniformPillaiGapStatement",
+    "M08.UniformKFullGapStatement",
+    "M08.PrimitivePowerful3APStepStatement",
+    "M08.FixedStepPowerful3APFiniteStatement"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

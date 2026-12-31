@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "title": "Uniform Lang–Waldschmidt–Hall–Pillai Power-Gap Lower Bounds, Uniform (k₁, k₂)-Full Gap Bounds & Powerful 3-Term Arithmetic Progressions (Unconditional via ABC)",
+  "repository": "Magicalliuning/uniform-power-gaps-powerful-3ap-abc-lean",
+  "license": "Apache-2.0",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "upstream_dependencies": [
+    {
+      "name": "Arithmetic",
+      "repository": "lsernau/abc-lean",
+      "rev": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+      "license": "MIT",
+      "declaration": "Theorems.abc",
+      "independent_verification": "https://math.mit.edu/~drew/abc-lean/"
+    }
+  ],
+  "target": {
+    "source": "Uniform Hall–Lang–Waldschmidt–Pillai power-gap bounds, uniform (k₁, k₂)-full gaps, and Erdős–Mollin–Walsh (1986) powerful 3-term arithmetic progressions",
+    "declarations": [
+      "M08.unconditional_uniform_power_gap",
+      "M08.unconditional_uniform_pillai_gap",
+      "M08.unconditional_uniform_kFull_gap",
+      "M08.unconditional_primitive_powerful_3ap_step",
+      "M08.unconditional_fixed_step_powerful_3ap_finite"
+    ],
+    "msc": ["11D61", "11D41", "11B25"]
+  },
+  "verified_modules": {
+    "local_modules": "3/3",
+    "statement_module": "M08.Statement",
+    "solution_module": "M08.PowerGapsAndAPs",
+    "audit_module": "M08.Audit"
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbidden_tokens_checked": {
+    "sorry": 0,
+    "admit": 0,
+    "native_decide": 0,
+    "custom_axioms": 0
+  },
+  "status_note": "Author-verified in Lean v4.36.0 with #guard_msgs in #print axioms on all five main theorems. Not yet submitted to or accepted by the Palomar registry."
+}

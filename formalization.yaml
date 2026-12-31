@@ -1,0 +1,150 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Uniform Lang–Waldschmidt–Hall–Pillai Power-Gap Lower Bounds, Uniform (k₁, k₂)-Full Gap Bounds & Powerful 3-Term Arithmetic Progressions (Unconditional via ABC)"
+  description: >-
+    Unconditional Lean 4 (v4.36.0) formalization applying lsernau/abc-lean's Theorems.abc to prove
+    uniform power-gap lower bounds independent of the exponents (m, n): the Uniform Generalized
+    Hall–Lang–Waldschmidt bound |A x^m - B y^n| ≥ C_ε max(|A x^m|, |B y^n|)^(1 - 1/m - 1/n - ε),
+    the Uniform Pillai 1/6 - ε gap bound for all coprime perfect powers with 1/m + 1/n < 1, the
+    Uniform (k₁, k₂)-full coprime gap bound, the sharp n^(1/2 - ε) common-difference lower bound
+    for primitive 3-term arithmetic progressions of powerful numbers, and Erdős–Mollin–Walsh
+    fixed-step finiteness of powerful 3-APs for every d ≥ 1.
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11D61"
+    - "11D41"
+    - "11B25"
+
+sources:
+  - title: "On powerful numbers"
+    authors:
+      - "R. A. Mollin"
+      - "P. G. Walsh"
+    id: "https://doi.org/10.1155/S0161171286000996"
+    type: "article"
+    location: "Int. J. Math. Math. Sci. 9 (1986), no. 4, 801–806"
+    relationship: "proves"
+    note: >-
+      Discharges the abc hypothesis unconditionally via lsernau/abc-lean's Theorems.abc, proving
+      uniform exponent-independent Hall–Lang–Waldschmidt–Pillai power-gap bounds, uniform
+      (k₁, k₂)-full gap bounds, sharp n^(1/2 - ε) step bounds for primitive powerful 3-APs, and
+      Erdős–Mollin–Walsh fixed-step finiteness for all d ≥ 1.
+
+related_formalizations:
+  - id: "https://github.com/lsernau/abc-lean"
+    relationship: "builds-on"
+    note: "Builds unconditionally on Theorems.abc (Theorems.Abc, commit 6b1a33c1)."
+
+status:
+  scope: >-
+    Unconditionally proves M08.unconditional_uniform_power_gap,
+    M08.unconditional_uniform_pillai_gap, M08.unconditional_uniform_kFull_gap,
+    M08.unconditional_primitive_powerful_3ap_step, and
+    M08.unconditional_fixed_step_powerful_3ap_finite with zero sorry, zero custom axioms,
+    zero warnings, and default heartbeats (200000) in Lean v4.36.0.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "M08.unconditional_uniform_power_gap"
+      file: "M08/PowerGapsAndAPs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "M08.unconditional_uniform_pillai_gap"
+      file: "M08/PowerGapsAndAPs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "M08.unconditional_uniform_kFull_gap"
+      file: "M08/PowerGapsAndAPs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "M08.unconditional_primitive_powerful_3ap_step"
+      file: "M08/PowerGapsAndAPs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "M08.unconditional_fixed_step_powerful_3ap_finite"
+      file: "M08/PowerGapsAndAPs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gemini-4-neon-xhigh"
+      framework: "Antigravity"
+      tool_setup: "AI-assisted Lean 4 formalization verified in Lean v4.36.0 (-DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3) with #guard_msgs axiom audit."
+  notes: "Human-directed specification and audit with AI-assisted Lean proof construction."
+
+fidelity:
+  divergences: >-
+    Unconditionally establishes uniform exponent-independent power-gap and (k₁, k₂)-full gap
+    bounds together with the sharp n^(1/2 - ε) step bound and fixed-step finiteness for powerful
+    3-term arithmetic progressions via lsernau/abc-lean's Theorems.abc.
+
+review:
+  status: "author-verified"
+  notes: >-
+    Author-verified in Lean v4.36.0 against pinned Mathlib and lsernau/abc-lean (commit 6b1a33c1)
+    with M08/Audit.lean (#guard_msgs in #print axioms). Not yet submitted to or accepted by the
+    Palomar registry.
+
+alignment:
+  namespace: "M08"
+  statements:
+    - source: "Uniform Generalized Hall–Lang–Waldschmidt power-gap lower bound"
+      lean: "M08.unconditional_uniform_power_gap"
+      module: "M08.PowerGapsAndAPs"
+      status: "proved"
+    - source: "Uniform Pillai 1/6 - ε perfect-power gap lower bound"
+      lean: "M08.unconditional_uniform_pillai_gap"
+      module: "M08.PowerGapsAndAPs"
+      status: "proved"
+    - source: "Uniform (k₁, k₂)-full coprime gap lower bound"
+      lean: "M08.unconditional_uniform_kFull_gap"
+      module: "M08.PowerGapsAndAPs"
+      status: "proved"
+    - source: "Sharp n^(1/2 - ε) step lower bound for primitive powerful 3-APs"
+      lean: "M08.unconditional_primitive_powerful_3ap_step"
+      module: "M08.PowerGapsAndAPs"
+      status: "proved"
+    - source: "Erdős–Mollin–Walsh fixed-step finiteness of powerful 3-APs (all d ≥ 1)"
+      lean: "M08.unconditional_fixed_step_powerful_3ap_finite"
+      module: "M08.PowerGapsAndAPs"
+      status: "proved"
+
+acknowledgements: >-
+  Built on Mathlib4 and lsernau/abc-lean.

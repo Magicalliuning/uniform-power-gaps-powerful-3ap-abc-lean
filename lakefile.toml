@@ -1,0 +1,11 @@
+name = "uniform-power-gaps-powerful-3ap-abc"
+version = "0.1.0"
+defaultTargets = ["M08"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[lean_lib]]
+name = "M08"
